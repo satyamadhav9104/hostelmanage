@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <div class="container-fluid py-5">
+        <h1 class="display-5 fw-bold">Admin Dashboard</h1>
+        <p class="col-md-8 fs-4">Overview of the hostel management system.</p>
+    </div>
+</div>
+
+<div class="row text-center">
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <i class="fas fa-users fa-3x mb-3"></i>
+                <h5 class="card-title"><%= stats.totalStudents %></h5>
+                <p class="card-text">Total Students</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <i class="fas fa-door-open fa-3x mb-3"></i>
+                <h5 class="card-title"><%= stats.totalRooms %></h5>
+                <p class="card-text">Total Rooms</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <i class="fas fa-exclamation-triangle fa-3x mb-3"></i>
+                <h5 class="card-title"><%= stats.pendingComplaints %></h5>
+                <p class="card-text">Pending Complaints</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 mb-4">
+        <div class="card text-white bg-danger">
+            <div class="card-body">
+                <i class="fas fa-file-invoice-dollar fa-3x mb-3"></i>
+                <h5 class="card-title"><%= stats.pendingFees %></h5>
+                <p class="card-text">Pending Fees</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

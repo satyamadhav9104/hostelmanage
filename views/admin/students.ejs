@@ -1,0 +1,61 @@
+<%- include('../partials/header') %>
+<h3>Manage Students</h3>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header">Add New Student</div>
+    <div class="card-body">
+        <form action="/admin/students" method="POST">
+            <div class="row">
+                <div class="col-md-6 mb-3"><input type="text" name="name" class="form-control" placeholder="Full Name" required></div>
+                <div class="col-md-6 mb-3"><input type="email" name="email" class="form-control" placeholder="Email" required></div>
+                <div class="col-md-6 mb-3"><input type="password" name="password" class="form-control" placeholder="Password" required></div>
+                <div class="col-md-6 mb-3"><input type="text" name="rollNumber" class="form-control" placeholder="Roll Number" required></div>
+                <div class="col-md-4 mb-3"><input type="text" name="phone" class="form-control" placeholder="Phone" required></div>
+                <div class="col-md-4 mb-3"><input type="text" name="course" class="form-control" placeholder="Course"></div>
+                <div class="col-md-4 mb-3"><input type="number" name="year" class="form-control" placeholder="Year"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Add Student</button>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header">Student List</div>
+    <div class="card-body">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Name</th><th>Roll No.</th><th>Phone</th><th>Room</th><th>Assign Room</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% students.forEach(student => { %>
+                    <tr>
+                        <td><%= student.name %></td>
+                        <td><%= student.rollNumber %></td>
+                        <td><%= student.phone %></td>
+                        <td><%= student.room ? student.room.roomNumber : 'Not Assigned' %></td>
+                        <td>
+                            <% if (!student.room) { %>
+                                <form action="/admin/students/assign-room" method="POST" class="d-flex">
+                                    <input type="hidden" name="studentId" value="<%= student._id %>">
+                                    <select name="roomId" class="form-select form-select-sm me-2">
+                                        <% rooms.forEach(room => { %>
+                                            <% if (!room.isFull) { %>
+                                                <option value="<%= room._id %>">
+                                                    <%= room.roomNumber %> (<%= room.bedsAvailable %> left)
+                                                </option>
+                                            <% } %>
+                                        <% }) %>
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-success">Assign</button>
+                                </form>
+                            <% } %>
+                        </td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+<%- include('../partials/footer') %>

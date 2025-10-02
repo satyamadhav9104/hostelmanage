@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+<h3>My Complaints</h3>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header">Lodge a New Complaint</div>
+    <div class="card-body">
+        <form action="/student/complaints" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Title</label>
+                <input type="text" name="title" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="3" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Complaint</button>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header">Complaint History</div>
+    <div class="card-body">
+        <table class="table">
+            <thead>
+                <tr><th>Title</th><th>Description</th><th>Status</th><th>Date</th></tr>
+            </thead>
+            <tbody>
+                <% complaints.forEach(c => { %>
+                    <tr>
+                        <td><%= c.title %></td>
+                        <td><%= c.description %></td>
+                        <td><%= c.status %></td>
+                        <td><%= new Date(c.createdAt).toLocaleDateString() %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

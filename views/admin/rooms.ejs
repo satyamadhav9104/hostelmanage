@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+<h3>Manage Rooms</h3>
+
+<div class="card shadow-sm mb-4">
+    <div class="card-header">Add New Room</div>
+    <div class="card-body">
+        <form action="/admin/rooms" method="POST" class="row g-3 align-items-end">
+            <div class="col-md-4"><label class="form-label">Room Number</label><input type="text" name="roomNumber" class="form-control" required></div>
+            <div class="col-md-4"><label class="form-label">Room Type</label><select name="type" class="form-select"><option value="single">Single</option><option value="double">Double</option><option value="triple">Triple</option></select></div>
+            <div class="col-md-4"><button type="submit" class="btn btn-primary">Add Room</button></div>
+        </form>
+    </div>
+</div>
+
+<div class="row">
+    <% rooms.forEach(room => { %>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header d-flex justify-content-between">
+                    <strong>Room <%= room.roomNumber %></strong>
+                    <span class="badge bg-<%= room.isFull ? 'danger' : 'success' %>">
+                        <%= room.occupants.length %> / <%= room.capacity %>
+                    </span>
+                </div>
+                <div class="card-body">
+                    <h6 class="card-subtitle mb-2 text-muted"><%= room.type.charAt(0).toUpperCase() + room.type.slice(1) %> Sharing</h6>
+                    <ul class="list-group list-group-flush">
+                        <% if (room.occupants.length > 0) { %>
+                            <% room.occupants.forEach(occupant => { %>
+                                <li class="list-group-item"><%= occupant.name %> (<%= occupant.rollNumber %>)</li>
+                            <% }) %>
+                        <% } else { %>
+                            <li class="list-group-item">Empty</li>
+                        <% } %>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    <% }) %>
+</div>
+<%- include('../partials/footer') %>
